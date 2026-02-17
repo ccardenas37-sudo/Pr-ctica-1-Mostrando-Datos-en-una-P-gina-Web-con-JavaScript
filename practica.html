@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Formulario de Registro</title> <!-- Título que aparece en la pagina -->
+</head>
+
+<body>
+
+<h1>Formulario de Registro</h1>
+<!-- Título principal visible en la página -->
+
+<form> <!-- Inicio del formulario -->
+<label>Nombre:</label><br>  <!-- Texto que describe el campo -->
+<input type="text" id="nombre"><br>  
+
+<label>Edad:</label><br>     
+<input type="number" id="edad"><br>  <!-- Campo que solo permite números -->
+
+<label>Correo:</label><br>
+<input type="email" id="correo"><br><br>  <!-- Campo que solo permite correos -->
+
+<button type="button" onclick="mostrarDatos()">Mostrar Datos</button>  <!-- Botón que ejecuta la función mostrarDatos -->
+<button type="button" onclick="borrarDatos()">Borrar Datos</button>  <!-- Botón que ejecuta la función borrarDatos -->
+</form>
+
+<h2>Datos Capturados</h2>   <!-- Título que aparece en la página -->
+<div id="resultado"></div>  <!-- Elemento que se inserta en la página -->
+
+<script>
+
+function mostrarDatos() {  // Función que muestra los datos capturados
+
+    let nombre = document.getElementById("nombre").value;  // Obtener el valor del campo nombre
+    let edad = document.getElementById("edad").value;
+    let correo = document.getElementById("correo").value;
+
+    if (nombre === "" || edad === "" || correo === "") {  // Comprobación de que todos los campos estén llenos 
+        alert("Llena todos los espacios porfa");
+        return;
+    }
+
+    console.log("Nombre:", nombre);  //Impresión en consola 
+    console.log("Edad:", edad);
+    console.log("Correo:", correo);
+
+    let resultado = document.getElementById("resultado");
+
+    resultado.innerHTML =       // Insertar el texto en el elemento resultado
+        "Nombre: " + nombre + "<br>" +  
+        "Edad: " + edad + "<br>" +
+        "Correo: " + correo;
+
+    document.getElementById("resultado").style.backgroundColor = "lightgreen";  // Cambiar el color de fondo 
+    document.getElementById("resultado").style.color = "darkblue";
+}
+
+function borrarDatos() {  // Función que borra los datos 
+
+    document.getElementById("resultado").innerHTML = "";  // Borrar el texto del elemento resultado
+
+    document.getElementById("nombre").value = "";  // Borrar el valor del campo nombre 
+    document.getElementById("edad").value = "";
+    document.getElementById("correo").value = "";
+    document.getElementById("resultado").innerHTML = "";
+}
+
+</script>  <!-- Fin de la función -->
+
+</body>
+</html>
